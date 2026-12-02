@@ -2,6 +2,15 @@
 
 Last updated 2026-12-02 (Africa/Johannesburg).
 
+## 2026-12-02 production login release and named operator
+
+- **Implementation.** Deployed the existing password-recovery and per-operator authenticator release. This follow-up adds production evidence and does not change application source.
+- **Testing.** The production Docker web image built successfully. Before recreation, the administrator backed up private configuration and operator records, captured the prior image ID and made a PostgreSQL custom-format dump. The dump catalogue read successfully with pg_restore. A complete production restore drill remains open.
+- **Commit and push.** Built from the VPS checkout at b4cf9f3f551e17d0a37fda7f00addcd3c0efe483, which includes the account security code validated by GitHub run 46887681676.
+- **Merge.** The implementation was already on main. This evidence follows the existing direct promotion path.
+- **Deployment and configuration.** Recreated only the Speed Monitoring web container via the authenticated Hostinger console. The first attempt saw a transient public HTTP 404 and rolled back successfully. A second attempt waited for Traefik to refresh and confirmed healthy image sha256:26ef36852c1e6e4e61daaae7d97f47211c59ffb7716c71934fd32586ea55f14a. The production database and shared Traefik service were not restarted. The previous image remains tagged as a rollback point. Provisioned a named operator with the supplied work address and a randomly generated initial password that was discarded. Verified the shared pilot credential was unchanged. Generated the dedicated TOTP encryption secret in the private VPS configuration for the next restart. The web container has no SMTP sender configured and per-operator enforcement remains off pending live reset delivery.
+- **Live production verification.** Public HTTPS health returned HTTP 200 with status ok. Login returned HTTP 200 and displayed Forgot password. The recovery route returned HTTP 200 with the email-unavailable message, and anonymous export returned HTTP 401. A test email, inbox receipt, first sign-in and authenticator enrolment for the named operator remain pending. Existing camera capture, evidence, UAT and policy gates remain open.
+
 ## 2026-12-02 individual operator 2FA rollout
 
 - **Implementation.** An administrator can require authenticator enrolment for one verified operator while preserving sign-in for the other accounts. Changing an operator email or rotating the password keeps that operator's 2FA requirement.
