@@ -5,10 +5,10 @@ Last updated 2026-12-02 (Africa/Johannesburg).
 ## 2026-12-02 individual operator 2FA rollout
 
 - **Implementation.** An administrator can require authenticator enrolment for one verified operator while preserving sign-in for the other accounts. Changing an operator email or rotating the password keeps that operator's 2FA requirement.
-- **Testing.** Seven existing tests and the Next.js production build passed. An isolated two-account check confirmed the setup refuses an operator without a verified recovery address, revokes only the selected operator's existing password-only session and leaves the second account able to sign in. The SMTP and authenticator smoke passed with global enforcement off.
-- **Commit and push.** The implementation and this evidence entry are included in the same release commit.
-- **Merge.** Fast-forward promotion to main is intended.
-- **Deployment and configuration.** The existing Hostinger mail pattern is the integration reference. The speed-camera service still needs its own private mail configuration and the named operator record. Direct root SSH rejected the available key and the delegated SSH account requires interactive sudo. No production operator record, sender setting or runtime changed in this test.
+- **Testing.** Seven existing tests, the Next.js production build and [GitHub validation run 46887681676](https://github.com/blendproperty/speed-camera/actions/runs/46887681676) passed. An isolated two-account check confirmed the setup refuses an operator without a verified recovery address, revokes only the selected operator's existing password-only session and leaves the second account able to sign in. The SMTP and authenticator smoke passed with global enforcement off.
+- **Commit and push.** Implementation and initial evidence were committed and pushed as 17810196dc165bf234aaa441728b078645c54f03.
+- **Merge.** The implementation was fast-forwarded directly to main.
+- **Deployment and configuration.** The VPS source checkout was fast-forwarded to the release. The existing Hostinger mail pattern is the integration reference. The speed-camera service still needs its own private mail configuration and the named operator record. Direct root SSH rejected the available key and the delegated SSH account requires interactive sudo. No production operator record, sender setting or runtime changed in this test.
 - **Live production verification.** The live portal returns a healthy response and the previous sign-in form. Delivery to a real inbox and named operator enrolment and login remain open.
 
 ## 2026-12-02 HikCentral camera onboarding readback
