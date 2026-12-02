@@ -29,6 +29,16 @@ Last updated 2026-12-02 (Africa/Johannesburg).
 - **Deployment and configuration.** The VPS source checkout was fast-forwarded to the release. The existing Hostinger mail pattern is the integration reference. The speed-camera service still needs its own private mail configuration and the named operator record. Direct root SSH rejected the available key and the delegated SSH account requires interactive sudo. No production operator record, sender setting or runtime changed in this test.
 - **Live production verification.** The live portal returns a healthy response and the previous sign-in form. Delivery to a real inbox and named operator enrolment and login remain open.
 
+## 2026-12-02 Go Fresh direct ISAPI receiver candidate
+
+- **Implementation.** Added a disabled-by-default HTTPS receiver for one configured camera. It uses dedicated HTTP Basic credentials, accepts the published Hikvision binary multipart TFS speeding format, and uses the existing review and image storage flow. The camera must transmit the actual speed, plate, timestamp and matching scene image. The receiver filters out unrelated events and does not follow device-supplied URLs.
+- **Testing.** Nine Node tests, the Next.js production build, production Compose validation and the dependency audit passed. A disposable PostgreSQL smoke test verified rejection of invalid credentials, holding an incomplete capture, storing the original JPEG and its hash with the correct speed and plate, and deduplicating retries. All inputs in these tests were synthetic.
+- **Commit and push.** Candidate and evidence are published together on codex/midpoint-isapi-pilot.
+- **Merge.** Candidate branch is open for live validation before promotion to main.
+- **Deployment and configuration.** No receiver deployment or camera upload configuration is evidenced. Direct HTTPS to the camera LAN addresses failed from the workstation and VPS, while the signed-in HikCentral Configure route opened the device UI. The VPS SSH user does not have Docker access, passwordless sudo or read access to the private .env. A privileged live web rebuild, approved camera code and posted limit, and a verified HTTPS upload destination and dedicated secret are still required.
+- **Live production verification.** Go Fresh iDS-TCM403-GIR showed Enclosed Area Speeding and Speeding Capture mode. Its native Picture Playback returned zero captures on 2 December and Storage Management showed no device. Its ISAPI Listening screen offers HTTPS and binary image upload, with the inspected first slot disabled. Live firmware payload type, authentication and response handling, upload reachability, camera speed calibration, actual evidence delivery, real notice workflow and operator acceptance remain open. MicroSD installation and local recording are separate from receiver deployment.
+
+
 ## 2026-12-02 HikCentral camera onboarding readback
 
 - **Implementation.** Recorded the site team's camera onboarding evidence. This change updates project documentation only.

@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -13,12 +15,14 @@
     "test": "node --test"
   },
   "dependencies": {
+    "@mjackson/multipart-parser": "0.10.1",
     "next": "16.4.6",
     "nodemailer": "10.6.2",
     "otpauth": "9.6.0",
     "pg": "8.23.1",
     "qrcode": "1.5.4",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "saxes": "6.0.0"
   }
 }

@@ -68,6 +68,18 @@ The application takes the speed limit from the camera setting at first import. V
 - [Hikvision evidence image API](https://enpinfo.hikvision.com/hkwsen/unzip/20260723200832_95640_doc/GUID-5C0F1BD5-2AD6-410C-9526-DAFE6CFC4F13.html)
 - [Hikvision Artemis signature](https://enpinfo.hikvision.com/hkwsen/unzip/20260723200832_95640_doc/GUID-AC08DDFF-62E1-48F6-8D12-1DE85DDCDB20.html)
 
+## Go Fresh direct ISAPI pilot
+
+This route accepts Hikvision TFS speeding events and named binary scene pictures over HTTPS. It passes complete above-limit records to the existing capture review queue and holds above-limit captures that lack a usable plate or scene picture. It ignores other traffic events and never follows image URLs from the camera. The receiver guarantees only the published TFS XML and multipart format until a real firmware upload is verified.
+
+1. Register the camera's unique receiver code, location name and confirmed posted speed limit in **Cameras**. Keep HikCentral polling disabled for this direct-feed pilot.
+2. Set HIK_ISAPI_CAMERA_CODE to that exact code and HIK_ISAPI_PASSWORD to a dedicated random secret of at least 24 characters in the private VPS .env. Omit either value to keep the route disabled. Rebuild and recreate the web service with the existing production Compose files.
+3. In the Go Fresh camera's **Network → Data Connection → ISAPI Listening**, use an unused slot. Configure HTTPS, the existing speed portal hostname on port 443, and the path /api/isapi/speed. Select Base64 authentication with the receiver code and its dedicated password, select detection pictures, and enable binary image upload. Check that the camera's Base64 mode sends HTTP Basic credentials and that its response verification accepts the receiver's response in the pilot test.
+4. Verify one genuine capture's timestamp, posted limit, measured speed, plate and matching scene image in the operator console. Confirm camera-to-server TLS and retry behavior. Camera storage status, playback, radar calibration and operator acceptance are separate checks.
+
+[Hikvision TFS event format](https://open.hikvision.com/hardware/v2/XML%E6%96%87%E4%BB%B6/XML_EventNotificationAlert_TFS.html)
+
+
 ## Operations
 
 - Run `npm ci`, `npm test` and `npm run build` for source validation. `scripts/smoke.mjs` exercises the built web and a dedicated PostgreSQL database with a synthetic provider. It needs an operator named `smoke` and the `SMOKE_URL`, `SMOKE_ORIGIN`, `SMOKE_PASSWORD`, `DATABASE_URL` and `SMOKE_FIXTURES=explicitly-disposable` environment variables. Run it only against a disposable database.
