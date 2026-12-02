@@ -1,22 +1,45 @@
 import { randomBytes, scryptSync } from 'node:crypto';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 
-const [, , username, operation] = process.argv;
-if (!username || !/^[a-z0-9][a-z0-9._-]{1,63}$/.test(username) || !['add', 'remove'].includes(operation)) {
-  throw new Error('Usage: node scripts/operator.mjs USERNAME add|remove');
+const [, , username, operation, email] = process.argv;
+if (!username || !/^[a-z0-9][a-z0-9._-]{1,63}$/.test(username) || !['add', 'remove', 'email', 'reset-authenticator'].includes(operation)) {
+  throw new Error('Usage: node scripts/operator.mjs USERNAME add|remove|email|reset-authenticator [EMAIL]');
 }
 const file = process.env.OPERATORS_FILE;
 if (!file) throw new Error('Set OPERATORS_FILE to a private writable path');
-let users = {};
+let users = Object.create(null);
 try {
-  users = JSON.parse(await readFile(file, 'utf8'));
+  users = Object.assign(users, JSON.parse(await readFile(file, 'utf8')));
 } catch (error) {
   if (error.code !== 'ENOENT') throw error;
 }
-if (operation === 'add') {
+const previous = Object.hasOwn(users, username) ? users[username] : null;
+if ((email !== undefined || operation === 'email') && !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email ?? '')) {
+  throw new Error('A single valid operator email is required');
+}
+if (operation === 'reset-authenticator') {
+  if (!previous?.email || process.env.OPERATOR_MFA_REQUIRED !== 'true') {
+    throw new Error('A verified recovery email and required two-factor authentication are needed to reset an authenticator');
+  }
+  const { database, initialize } = await import('../lib/db.mjs');
+  try {
+    await initialize();
+    await database().query(`UPDATE operator_security SET totp_seed = NULL, last_totp_step = NULL,
+      challenge_hash = NULL, enrollment_seed = NULL, enrollment_code = NULL, enrollment_email = NULL,
+      enrollment_sent_at = NULL, otp_failures = 0, otp_blocked_until = NULL WHERE username = $1`, [username]);
+  } finally {
+    await database().end();
+  }
+} else if (operation === 'email') {
+  if (!previous) throw new Error('Operator does not exist');
+  users[username] = { credential: typeof previous === 'string' ? previous : previous.credential, email };
+  await save();
+} else if (operation === 'add') {
   const password = randomBytes(24).toString('base64url');
   const salt = randomBytes(16).toString('hex');
-  users[username] = salt + ':' + scryptSync(password, salt, 64).toString('hex');
+  const credential = salt + ':' + scryptSync(password, salt, 64).toString('hex');
+  const recoveryEmail = email ?? previous?.email;
+  users[username] = recoveryEmail ? { credential, email: recoveryEmail } : credential;
   await save();
   console.log(password);
 } else {

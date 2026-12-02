@@ -1,6 +1,15 @@
 # Midpoint Speed Monitoring project context
 
-Last updated 2026-11-27 (Africa/Johannesburg).
+Last updated 2026-12-02 (Africa/Johannesburg).
+
+## 2026-12-02 operator password reset and two-factor authentication
+
+- **Implementation.** Added a Forgot password entry point and one-use, 20-minute reset links sent to administrator-verified operator addresses. Operator enrolment uses both an emailed setup code and a time-based authenticator app code. Sign-in requires a fresh app code after enrolment. Password reset revokes existing sessions and preserves the enrolled authenticator. A privileged lost-device reset is available.
+- **Testing.** Seven unit tests, the Next.js production build, the Docker image build, Compose validation and the production dependency audit passed. Isolated PostgreSQL and Mailpit over TLS verified enrolment, limited challenge-only access, a wrong and reused code, concurrent single-use reset, rejection of the old password and session, and an authenticator prompt after reset. The privileged factor reset cleared the factor while preserving the password. The existing Docker smoke passed for login, evidence, capture review, export and the ticket register with enforcement off.
+- **Commit and push.** This change includes the implementation, regression smoke test and operator setup instructions.
+- **Merge.** Intended for fast-forward promotion to main after validation.
+- **Deployment and configuration.** The VPS web service needs an approved SMTP sender, per-operator verified email addresses, a dedicated encryption key and a privileged rebuild. Only enable mandatory 2FA when the recovery sender and operator addresses are ready. The SSH login lacks Docker group access and noninteractive sudo. No live account or container configuration was changed.
+- **Live production verification.** Public login and health returned HTTP 200. The running login still has the prior username/password form. Real inbox delivery, named operator enrolment and sign-in after reset are pending alongside the existing camera and production acceptance gates.
 
 ## 2026-11-27 HikCentral vehicle list expanded
 

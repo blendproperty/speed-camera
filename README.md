@@ -42,6 +42,14 @@ docker compose -f compose.yaml -f compose.traefik.yaml up -d --build --wait db w
 
 This replacement uses the same PostgreSQL volume and removes the pilot’s loopback port from the web service. Verify TLS and `/api/health`, that protected endpoints reject unauthenticated requests, and that a named operator can sign in and sign out. PostgreSQL has no published port and is connected to a separate Docker network from Traefik.
 
+## Password recovery and two-factor sign-in
+
+1. Configure an approved SMTP sender in the private VPS .env file. Set the OPERATOR_SMTP_URL to an SMTPS endpoint or an SMTP endpoint with STARTTLS, and set OPERATOR_MAIL_FROM to the sender address.
+2. Add each active operator's verified individual email. Use the operator command above with USERNAME email operator@example.com in place of USERNAME add. This keeps the current password. New accounts can use USERNAME add operator@example.com.
+3. Generate and back up a dedicated random OPERATOR_TOTP_SECRET of at least 32 characters alongside the database backup. Keep it stable across releases.
+4. Test Forgot password with a named test operator on the approved sender. When all active accounts have verified email addresses and the sender works, set OPERATOR_MFA_REQUIRED=true and rebuild the web container. Password-only sessions will expire immediately. On first sign-in, the operator scans the QR code in their authenticator and enters both the emailed setup code and the app code.
+5. Confirm that a password reset invalidates prior sessions and the operator still needs their authenticator. If they lose access to the authenticator, first verify their identity and recovery address, then run the operator command with USERNAME reset-authenticator. It revokes their 2FA sessions and lets them enrol a replacement.
+
 ## HikCentral connection
 
 Leave polling off until the gateway credentials and camera IDs are ready. Store secrets only in the private `.env` on the VPS. The capture-worker credentials are separate from the web credentials used by vehicle lookup.

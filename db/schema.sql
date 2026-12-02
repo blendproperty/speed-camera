@@ -56,3 +56,25 @@ CREATE TABLE IF NOT EXISTS audit (
   target text,
   detail jsonb NOT NULL DEFAULT '{}'
 );
+
+CREATE TABLE IF NOT EXISTS operator_security (
+  username text PRIMARY KEY,
+  base_hash text,
+  password_hash text,
+  reset_hash text UNIQUE,
+  reset_base_hash text,
+  reset_email text,
+  reset_expires timestamptz,
+  reset_sent_at timestamptz,
+  totp_seed text,
+  last_totp_step bigint,
+  challenge_hash text UNIQUE,
+  challenge_credential text,
+  challenge_expires timestamptz,
+  enrollment_seed text,
+  enrollment_code text,
+  enrollment_email text,
+  enrollment_sent_at timestamptz,
+  otp_failures integer NOT NULL DEFAULT 0,
+  otp_blocked_until timestamptz
+);
