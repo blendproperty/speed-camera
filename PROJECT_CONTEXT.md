@@ -2,6 +2,15 @@
 
 Last updated 2026-12-02 (Africa/Johannesburg).
 
+## 2026-12-02 named operator recovery handoff
+
+- **Implementation.** Issued a short-lived, single-use password reset for the named Speed Monitoring operator. No application code changed.
+- **Testing.** The live HTTPS reset route returned HTTP 200 and displayed the password form. The link was delivered in a restricted local file, and the temporary server transfer file was removed without exposing the token.
+- **Commit and push.** This entry records the handoff. There is no application release.
+- **Merge.** Documentation-only fast-forward on main.
+- **Deployment and configuration.** Only the named operator's one-use reset token was issued. No service restart, SMTP configuration, shared login change or credential rotation was performed.
+- **Live production verification.** Password submission and subsequent operator sign-in are pending. Automatic email recovery and named authenticator enrolment remain open.
+
 ## 2026-12-02 production login release and named operator
 
 - **Implementation.** Deployed the existing password-recovery and per-operator authenticator release. This follow-up adds production evidence and does not change application source.
