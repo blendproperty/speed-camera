@@ -2,6 +2,15 @@
 
 Last updated 2026-12-02 (Africa/Johannesburg).
 
+## 2026-12-02 HikCentral camera onboarding readback
+
+- **Implementation.** Recorded the site team's camera onboarding evidence. This change updates project documentation only.
+- **Testing.** Read-only checks in the signed-in Blend - Admin Web Client covered the Encoding Device inventory, both camera areas in Event and Alarm Search, and both live feeds.
+- **Commit and push.** This documentation entry records the live inventory and video checks on the canonical branch.
+- **Merge.** Camera onboarding was carried out in HikCentral. No application merge was required.
+- **Deployment and configuration.** Encoding Device inventory increased from 25 on 1 December to 27 on 2 December. LPR Go Fresh (192.168.10.181) and LPR HUB - Guardhouse (192.168.10.47) both showed Online as iDS-TCM403-GIR devices. Each has its own same-named area and one live channel named Camera 01. Maintenance also showed the server-wide camera total rising from 226 to 228. Both counts increased by two net. The expected six-camera roster has not been reconciled. No portal deployment or configuration was performed during this check.
+- **Live production verification.** Both channels displayed live roadway video on 2 December. Event and Alarm Search for both new areas returned zero records for the last seven days. A genuine capture with plate, measured speed, timestamp, camera identity and evidence image, its supported retrieval route, draft-notice verification and operator acceptance remain open. Hikvision's Kelo Ding said the standard alarm lacks measured speed and an image URL and that adding those fields to the alarm requires customization. The earlier vehicle lookup, EMS import and other project gates remain as recorded below.
+
 ## 2026-12-02 operator password reset and two-factor authentication
 
 - **Implementation.** Added a Forgot password entry point and one-use, 20-minute reset links sent to administrator-verified operator addresses. Operator enrolment uses both an emailed setup code and a time-based authenticator app code. Sign-in requires a fresh app code after enrolment. Password reset revokes existing sessions and preserves the enrolled authenticator. A privileged lost-device reset is available.
