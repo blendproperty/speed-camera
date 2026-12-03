@@ -1,6 +1,16 @@
 # Midpoint Speed Monitoring project context
 
-Last updated 2026-12-02 (Africa/Johannesburg).
+Last updated 2026-12-03 (Africa/Johannesburg).
+
+## 2026-12-03 Go Fresh ISAPI receiver deployment and upload readback
+
+- **Implementation.** Added an authenticated receiver for one camera at `/api/isapi/speed`. It parses Hikvision TFS speeding events and sends the measured speed, plate, camera timestamp and matching scene image through the existing capture review flow.
+- **Testing.** Nine Node tests, the Next.js production build, Compose validation, the dependency audit and an isolated PostgreSQL smoke passed with synthetic inputs. The VPS Docker image built successfully.
+- **Commit and push.** Receiver code was pushed as `0c0ac55`. The staged release and predeployment evidence are at `710a191e0dae1f770f893d092ec954f631ec0654`. This follow-up records deployment and device readback.
+- **Merge.** The release was fast-forwarded to `main` and to the production source checkout.
+- **Deployment and configuration.** Recreated only the web container on the Hostinger VPS with image `sha256:71b019c8c14e38197811e5818b78fa74f3095f38de7bf21264e0fdc0fdc3b69f`. Saved a private database dump, configuration backup and previous image tag for rollback. Configured dedicated receiver authentication and registered `go-fresh-isapi` with a 30 km/h capture-review limit. Go Fresh ISAPI1 showed enabled after reload with HTTPS, the Speed Monitoring host, port 443, `/api/isapi/speed`, Base64 authentication, Detection Picture and binary images. Platform Response Verification was enabled. Guardhouse and the other cameras are outside this pilot.
+- **Live production verification.** The container was healthy and public HTTPS health returned HTTP 200. The receiver returned HTTP 401 without credentials, HTTP 400 for an authenticated malformed request and HTTP 200 for an authenticated unrelated event that created no capture. After camera enablement the database returned zero Go Fresh captures. A genuine event containing measured speed, plate, timestamp and scene image is still required to verify device delivery, actual firmware payload and evidence review. Site calibration, local microSD recording, reconciliation of the six-camera roster, operator acceptance and training remain open.
+- **Speed policy.** Hein's 11 November email retains the posted limits, mostly 30 km/h, and proposes fines only over 40 km/h after tenants are notified and the two-month trial ends. His tier amounts were examples for Luke and Boitumelo to decide. The current camera record uses 30 km/h for pilot review. The production ticket flow currently shares the capture limit for manual draft eligibility, so the separate enforcement threshold, house rules, tier boundaries and enforcement approval remain open. This deployment did not issue any notices or fines.
 
 ## 2026-12-02 named operator recovery handoff
 
