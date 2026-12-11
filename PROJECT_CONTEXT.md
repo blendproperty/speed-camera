@@ -2,6 +2,15 @@
 
 Last updated 2026-12-11 (Africa/Johannesburg).
 
+## 2026-12-11 Go Fresh central Speeding pilot rule
+
+- **Implementation.** Configured one internal HikCentral event rule named Go Fresh - Speeding (pilot). No application code changed.
+- **Testing.** The live add form showed the checked Video > Camera > Speeding event, the sole specified source Camera 01 in LPR Go Fresh, All-Day Template, and Trigger Alarm switched off. Removed HikCentral's automatically added Trigger Recording action and left the linkage action list empty. HikCentral reported one success, zero failures and zero exceptions on save.
+- **Commit and push.** This documentation-only commit records the configuration and production readback.
+- **Merge.** No application merge. Documentation followed the existing fast-forward path to main.
+- **Deployment and configuration.** The rule was saved in production HikCentral for Go Fresh (192.168.10.181) only. No other camera, camera-side configuration, direct ISAPI upload, receiver, speed limit, notification or enforcement setting changed. No notices or fines were created or sent.
+- **Live production verification.** The saved rule list returned one matching rule and showed Enabled, Camera 01, Speeding and No under Trigger Alarm. An immediate Last 1 Hour Event and Alarm Search filtered to the exact new rule name returned zero records. A genuine camera event and its matching portal capture with measured speed, plate, timestamp and scene image remain unverified. Portal operator access, local storage, source calibration, wider roster, UAT, training, policy and enforcement approvals remain open.
+
 ## 2026-12-11 Midpoint camera installation and capture check
 
 - **Implementation.** Read-only production investigation. No application changes and no notices or fines were created, issued or sent.
