@@ -2,6 +2,15 @@
 
 Last updated 2026-12-11 (Africa/Johannesburg).
 
+## 2026-12-11 Hostinger VPS recording preflight and capture verification
+
+- **Implementation.** No recorder, network, camera, receiver or application change. Read-only production preflight and non-persisting receiver probes.
+- **Testing.** Used the authenticated Hostinger web console on Main VPS srv938083. The root filesystem had 76 GiB available. TCP 554 and 443 at the Go Fresh camera address 192.168.10.181 were unreachable from the VPS. The route selected an overlapping 192.168.0.0/20 Docker bridge for midpoint-preview, which was link-down. No site tunnel was evident in the inspected interfaces. The live HikCentral Streaming Server inventory returned zero registered servers. The existing video-portal belongs to a separate project and was left untouched.
+- **Commit and push.** Documentation-only evidence.
+- **Merge.** No application merge. Documentation follows the existing direct fast-forward path to main.
+- **Deployment and configuration.** VPS recorder installation remains blocked by a securely reachable stream and a suitable storage allocation or bounded retention. Go Fresh's main-stream estimate is 42.2 GB per day, which cannot sustain multi-day retention or a 30-day archive on the current shared free space. Do not expose the camera's RTSP port publicly. Evaluate an authenticated HikCentral preview stream or a private site relay with non-overlapping routing and confirm stream transport before choosing a recorder and retention.
+- **Live production verification.** A read-only PostgreSQL query showed the sole enabled pilot camera go-fresh-isapi at 30 km/h with no last capture timestamp, zero rows in captures and zero speed tickets. A follow-up again counted zero Go Fresh captures. The public health endpoint was OK. Unauthenticated POST returned 401. A deliberately malformed authenticated request from the VPS returned 400 and created no capture, confirming the configured receiver authentication and parser entry point from the VPS only. Available proxy stdout did not include either known probe, so it cannot establish whether the camera attempted delivery. An immediate HikCentral Last 1 Hour search for the exact Go Fresh pilot rule returned zero records. No real firmware event, plate, measured speed, timestamp or scene image has been verified in production. Camera-side delivery, calibration, storage, operator UAT, training and enforcement approval remain open.
+
 ## 2026-12-11 Go Fresh playback storage and upload checks
 
 - **Implementation.** Read-only production checks. No application code, camera or recorder settings were changed.
