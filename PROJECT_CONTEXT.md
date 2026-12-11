@@ -1,6 +1,16 @@
 # Midpoint Speed Monitoring project context
 
-Last updated 2026-12-03 (Africa/Johannesburg).
+Last updated 2026-12-11 (Africa/Johannesburg).
+
+## 2026-12-11 Midpoint camera installation and capture check
+
+- **Implementation.** Read-only production investigation. No application changes and no notices or fines were created, issued or sent.
+- **Testing.** Checked the four supplied IPs in HikCentral Encoding Device inventory, the exact Video > Camera > Speeding event in Event and Alarm Search over the last seven days with both alarm states included and no area or source filter selected, and the corresponding Normal Event and Alarm rule filter. Ran each accessible camera's native Picture search for 11 December with vehicle and violation type set to All. Checked the separate Speed Monitoring portal's public HTTPS health endpoint and attempted its authenticated verification paths.
+- **Commit and push.** This documentation-only entry records the verification evidence.
+- **Merge.** No application merge. The evidence follows the existing documentation-only fast-forward path to main.
+- **Deployment and configuration.** No camera, recorder, HikCentral or portal configuration or deployment changes. HikCentral showed all four supplied iDS-TCM403-GIR devices online: LPR HUB - Guardhouse (192.168.10.47), LPR Midpoint Hub (192.168.10.230), LPR Go Fresh (192.168.10.181) and LPR CAMERA - INNOMOTICS (192.168.10.183). The wider six-camera roster remains unreconciled. Go Fresh remains the only documented direct ISAPI receiver pilot.
+- **Live production verification.** HikCentral returned zero Speeding events for the seven-day search and zero configured Video > Camera > Speeding rules. Go Fresh, Guardhouse and Midpoint Hub each returned “Please insert the TF card” with zero displayed local picture records. That result establishes that the checked native picture search could not retrieve evidence from local storage. It does not establish the absence of detections or uploads. Guardhouse and Midpoint Hub reported RV Calibration Status “Not Calibrated.” Innomotics' native interface did not load on retry. Its device-side data, storage and calibration remain unverified. The separate portal health returned HTTP 200, but the operator page required sign-in and the VPS SSH account rejected the available credentials. Current portal captures and ticket counts remain unverified.
+- **Open gates.** Confirm the supported storage and event-upload path for each camera, resolve the reported calibration and local-storage gaps, and trace a real capture from camera to review with measured speed, plate, timestamp, camera identity and matching scene image. Recorder-side storage, wider roster, draft notice workflow, operator UAT and training, retention and enforcement rules and approvals remain open. The missing central rule is separate from direct ISAPI upload. Do not infer zero speeding incidents from zero HikCentral results.
 
 ## 2026-12-03 Go Fresh ISAPI receiver deployment and upload readback
 
