@@ -2,6 +2,16 @@
 
 Last updated 2026-12-11 (Africa/Johannesburg).
 
+## 2026-12-11 Go Fresh playback storage and upload checks
+
+- **Implementation.** Read-only production checks. No application code, camera or recorder settings were changed.
+- **Testing.** Inspected the Go Fresh camera resource recording form, both shared storage selectors, the Recording Server inventory, the camera's HDD Management page, Lane 1 Speeding schedule and ISAPI1 settings. Cancelled all unsaved form selections. Checked the production Speed Monitoring HTTPS health and operator sign-in pages.
+- **Commit and push.** Documentation-only evidence.
+- **Merge.** No application merge. Documentation follows the existing direct fast-forward path to main.
+- **Deployment and configuration.** HikCentral Recording Server inventory returned zero entries. The pStor and Hybrid SAN (CVR) storage destination lists each offered only None. The Go Fresh encoding device had no HDD or memory card listed, with 0.00 GB picture and video capacity. The HikCentral resource recording schedule still showed Not Added. The default main-stream estimate for continuous recording was 42.2 GB per day for Go Fresh alone. An existing Midpoint on Hub NVR is online in the Encoding Device inventory, but Go Fresh was not identified by name in its visible channel list and its reachability, spare capacity and authorization to add Go Fresh were not verified.
+- **Live production verification.** Go Fresh still showed Enclosed Area Speeding, Speeding Capture mode, and a full-week Lane 1 Speeding capture schedule. ISAPI1 remained enabled to the existing Speed Monitoring HTTPS endpoint with Detection Picture, binary image upload and Platform Response Verification enabled. The portal health responded successfully and its live operator queue still required sign-in. Live device delivery, observed measured speed and evidence and recorded playback remain unverified. The published receiver accepts TFS speeding events and ignores unrelated vehicle events, so the configured route is not a complete vehicle-passing feed.
+- **Open gates.** Identify and approve a site recorder or compatible network-reachable HikCentral recording server with dedicated storage and retention. Confirm upload delivery from a genuine camera event using authenticated queue and receiver evidence. Keep camera calibration, local storage, roster, UAT, training and enforcement approval gates open. No notices were created or sent.
+
 ## 2026-12-11 Go Fresh central Speeding pilot rule
 
 - **Implementation.** Configured one internal HikCentral event rule named Go Fresh - Speeding (pilot). No application code changed.
